@@ -1,0 +1,28 @@
+--- a/src/protocols/core/Shm.cpp
++++ b/src/protocols/core/Shm.cpp
+@@ -222,8 +222,12 @@ void CWLSHMProtocol::bindManager(wl_client* client, void* data, uint32_t ver, u
+         m_shmFormats.push_back(WL_SHM_FORMAT_ARGB8888);
+         m_shmFormats.push_back(WL_SHM_FORMAT_XRGB8888);
+ 
+-        static const std::array<DRMFormat, 6> supportedShmFourccFormats = {
++        static const std::array<DRMFormat, 12> supportedShmFourccFormats = {
+             DRM_FORMAT_XBGR8888, DRM_FORMAT_ABGR8888, DRM_FORMAT_XRGB2101010, DRM_FORMAT_ARGB2101010, DRM_FORMAT_XBGR2101010, DRM_FORMAT_ABGR2101010,
++            /* 16-bit Float formats (HDR) */
++            DRM_FORMAT_XRGB16161616F, DRM_FORMAT_ARGB16161616F, DRM_FORMAT_XBGR16161616F, DRM_FORMAT_ABGR16161616F,
++            /* 16-bit Integer formats (UNORM16) */
++            DRM_FORMAT_XBGR16161616, DRM_FORMAT_ABGR16161616,
+         };
+ 
+         for (auto const& fmt : supportedShmFourccFormats) {
+--- a/src/helpers/Format.cpp
++++ b/src/helpers/Format.cpp
+@@ -173,6 +173,9 @@ DRMFormat NFormatUtils::alphaFormat(DRMFormat prevFormat) {
+         case DRM_FORMAT_XBGR2101010: return DRM_FORMAT_ABGR2101010;
+         case DRM_FORMAT_RGBX1010102: return DRM_FORMAT_RGBA1010102;
+         case DRM_FORMAT_BGRX1010102: return DRM_FORMAT_BGRA1010102;
++        case DRM_FORMAT_XRGB16161616F: return DRM_FORMAT_ARGB16161616F;
++        case DRM_FORMAT_XBGR16161616F: return DRM_FORMAT_ABGR16161616F;
++        case DRM_FORMAT_XBGR16161616: return DRM_FORMAT_ABGR16161616;
+         default: return 0;
+     }
+ }
