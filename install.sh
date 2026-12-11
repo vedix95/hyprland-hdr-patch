@@ -23,7 +23,7 @@ echo -e "\n${BOLD}${CYAN}=== Hyprland HDR 16-bit Patch Installer ===${RESET}"
 
 # 1. Vérification du support actuel
 is_patched() {
-    if [[ -x /usr/bin/Hyprland ]] && strings /usr/bin/Hyprland 2>/dev/null | grep -q "AB4H"; then
+    if [[ -x /usr/bin/Hyprland ]] && grep -Fqa "AB4H" /usr/bin/Hyprland 2>/dev/null; then
         return 0
     else
         return 1
@@ -119,7 +119,7 @@ if [[ -d "${HOME}/.config/omarchy" ]]; then
 #!/usr/bin/env bash
 # Omarchy Post-Update Hook: Hyprland HDR 16-bit persistence
 set -e
-if [[ -x /usr/bin/Hyprland ]] && strings /usr/bin/Hyprland 2>/dev/null | grep -q "AB4H"; then
+if [[ -x /usr/bin/Hyprland ]] && grep -Fqa "AB4H" /usr/bin/Hyprland 2>/dev/null; then
     exit 0
 fi
 echo "[Omarchy Hook] Hyprland n'est plus patché HDR après mise à jour. Réapplication..."
